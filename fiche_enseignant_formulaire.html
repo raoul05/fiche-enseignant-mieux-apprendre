@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de Renseignement de l'Enseignant — Mieux Apprendre</title>
+<style>
+  :root{
+    --navy:#12294f;
+    --navy-deep:#0a1b34;
+    --gold:#c9a13b;
+    --gold-light:#e8d7a8;
+    --cream:#faf8f3;
+    --ink:#1c2430;
+    --muted:#6b7280;
+    --line:#e2ddd0;
+    --error:#b3462c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Georgia', 'Iowan Old Style', serif;
+    background:var(--cream);
+    color:var(--ink);
+    padding:0 0 60px;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);
+    color:#fff;
+    padding:44px 24px 40px;
+    text-align:center;
+    position:relative;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:4px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    border:1px solid rgba(232,215,168,.4);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(28px,4vw,40px);
+    margin:0 0 8px;
+    font-weight:400;
+    letter-spacing:.5px;
+  }
+  header p{
+    font-family:Arial, sans-serif;
+    color:var(--gold-light);
+    font-style:italic;
+    margin:0;
+    font-size:15px;
+  }
+  form{
+    max-width:760px;
+    margin:-24px auto 0;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 20px 50px -20px rgba(10,27,52,.25);
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+  }
+  .section{
+    padding:34px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .section-num{
+    font-family:Arial, sans-serif;
+    font-size:12px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:1px;
+    border:1.5px solid var(--gold);
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .section-head h2{
+    font-family:Arial, sans-serif;
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--navy);
+    margin:0;
+    font-weight:700;
+  }
+  .field{margin-bottom:20px;}
+  .field:last-child{margin-bottom:0;}
+  label{
+    display:block;
+    font-family:Arial, sans-serif;
+    font-size:13px;
+    color:var(--ink);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  label .opt{
+    color:var(--muted);
+    font-weight:400;
+    font-style:italic;
+  }
+  label .req{color:var(--error);}
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=file], textarea, select{
+    width:100%;
+    padding:11px 13px;
+    border:1px solid #d7d2c4;
+    border-radius:7px;
+    font-family:Arial, sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    background:#fdfcfa;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{resize:vertical; min-height:70px;}
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,161,59,.15);
+  }
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+  @media(max-width:600px){.row,.row3{grid-template-columns:1fr;}}
+  .check-group{
+    display:flex; flex-direction:column; gap:10px;
+    font-family:Arial, sans-serif;
+  }
+  .check-item{
+    display:flex; align-items:center; gap:9px;
+    font-size:14px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .check-item:hover{border-color:var(--gold);background:#fffdf8;}
+  .check-item input{width:auto; accent-color:var(--navy);}
+  .check-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media(max-width:600px){.check-row{grid-template-columns:1fr;}}
+  fieldset{border:none; padding:0; margin:0;}
+  legend{padding:0;}
+  .exp-block{
+    border:1px dashed var(--line);
+    border-radius:9px;
+    padding:18px;
+    margin-bottom:14px;
+    background:#fdfcfa;
+  }
+  .exp-block .row{margin-bottom:14px;}
+  .add-btn{
+    font-family:Arial, sans-serif;
+    background:none;
+    border:1.5px dashed var(--navy);
+    color:var(--navy);
+    padding:10px 16px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    width:100%;
+  }
+  .add-btn:hover{background:#f2f4f8;}
+  .certify{
+    background:#f7f3e8;
+    border:1px solid var(--gold-light);
+    border-radius:9px;
+    padding:16px 18px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    font-family:Arial, sans-serif;
+    font-size:13.5px;
+  }
+  .certify input{margin-top:3px;}
+  .submit-wrap{
+    padding:32px 40px 44px;
+    text-align:center;
+  }
+  button[type=submit]{
+    font-family:Arial, sans-serif;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:15px 46px;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:background .15s, transform .15s;
+  }
+  button[type=submit]:hover{background:var(--navy-deep); transform:translateY(-1px);}
+  .footer-note{
+    text-align:center;
+    font-family:Arial, sans-serif;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  #confirmScreen{
+    display:none;
+    max-width:760px;
+    margin:60px auto;
+    text-align:center;
+    background:#fff;
+    padding:60px 40px;
+    border-radius:14px;
+    box-shadow:0 20px 50px -20px rgba(10,27,52,.25);
+    font-family:Arial, sans-serif;
+  }
+  #confirmScreen .icon{
+    width:60px;height:60px;border-radius:50%;
+    background:#e8f3ea;color:#2f7d4f;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;font-size:30px;
+  }
+  #confirmScreen h2{color:var(--navy); font-family:Georgia,serif; font-weight:400; font-size:26px;}
+  #confirmScreen p{color:var(--muted); font-size:14px; line-height:1.6;}
+  .contactbar{
+    text-align:center;
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:12.5px;
+    margin-top:24px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Mieux Apprendre</span>
+  <h1>Fiche de Renseignement de l'Enseignant</h1>
+  <p>Ensemble, formons l'excellence de demain</p>
+</header>
+
+<form id="teacherForm">
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">1</span><h2>Profil de l'enseignant</h2></div>
+    <div class="field">
+      <label>Nom et prénoms <span class="req">*</span></label>
+      <input type="text" name="nom_prenoms" required>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Date de naissance <span class="req">*</span></label>
+        <input type="date" name="date_naissance" required>
+      </div>
+      <div class="field">
+        <label>Nationalité <span class="req">*</span></label>
+        <input type="text" name="nationalite" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Téléphone <span class="req">*</span></label>
+        <input type="tel" name="telephone" required>
+      </div>
+      <div class="field">
+        <label>WhatsApp <span class="opt">(si différent)</span></label>
+        <input type="tel" name="whatsapp">
+      </div>
+    </div>
+    <div class="field">
+      <label>Email <span class="req">*</span></label>
+      <input type="email" name="email" required>
+    </div>
+    <div class="field">
+      <label>Adresse complète <span class="req">*</span></label>
+      <textarea name="adresse" required></textarea>
+    </div>
+    <div class="field">
+      <label>Contact d'urgence — nom et numéro <span class="req">*</span></label>
+      <input type="text" name="contact_urgence" required>
+    </div>
+    <div class="field">
+      <label>Photo <span class="opt">(optionnel)</span></label>
+      <input type="file" name="photo" accept="image/*">
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">2</span><h2>Informations académiques</h2></div>
+    <div class="row">
+      <div class="field">
+        <label>Niveau d'étude <span class="req">*</span></label>
+        <select name="niveau_etude" required>
+          <option value="">— Sélectionner —</option>
+          <option>Bac</option>
+          <option>Bac+2</option>
+          <option>Bac+3 (Licence)</option>
+          <option>Bac+5 (Master)</option>
+          <option>Doctorat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Diplôme(s) obtenu(s) <span class="req">*</span></label>
+        <input type="text" name="diplomes" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Spécialité / Filière <span class="req">*</span></label>
+        <input type="text" name="specialite" required>
+      </div>
+      <div class="field">
+        <label>Établissement de formation <span class="req">*</span></label>
+        <input type="text" name="etablissement_formation" required>
+      </div>
+    </div>
+    <div class="field" style="max-width:240px;">
+      <label>Année d'obtention <span class="req">*</span></label>
+      <input type="text" name="annee_obtention" placeholder="ex : 2024" required>
+    </div>
+    <div class="field">
+      <label>Pièces jointes disponibles</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="piece_diplome"> Copie du diplôme</label>
+        <label class="check-item"><input type="checkbox" name="piece_identite"> Copie de la pièce d'identité</label>
+        <label class="check-item"><input type="checkbox" name="piece_cv"> CV actualisé</label>
+        <label class="check-item"><input type="checkbox" name="piece_attestation"> Attestation(s) / certificat(s)</label>
+        <label class="check-item"><input type="checkbox" name="piece_motivation"> Lettre de motivation</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Téléverser les pièces jointes <span class="opt">(PDF ou images, plusieurs fichiers possibles)</span></label>
+      <input type="file" name="pieces_jointes" multiple>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">3</span><h2>Expériences professionnelles</h2></div>
+    <div id="expContainer">
+      <div class="exp-block">
+        <div class="row">
+          <div class="field">
+            <label>Période (de – à)</label>
+            <input type="text" name="exp1_periode" placeholder="ex : 2022 - 2024">
+          </div>
+          <div class="field">
+            <label>Établissement</label>
+            <input type="text" name="exp1_etablissement">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Poste occupé</label>
+            <input type="text" name="exp1_poste">
+          </div>
+          <div class="field">
+            <label>Niveau enseigné</label>
+            <input type="text" name="exp1_niveau">
+          </div>
+        </div>
+        <div class="field">
+          <label>Principales missions</label>
+          <textarea name="exp1_missions"></textarea>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="add-btn" id="addExpBtn">+ Ajouter une autre expérience</button>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">4</span><h2>Compétences et domaines d'enseignement</h2></div>
+    <div class="field">
+      <label>Matières / disciplines enseignables <span class="req">*</span></label>
+      <input type="text" name="matieres" placeholder="ex : Espagnol, Français..." required>
+    </div>
+    <div class="field">
+      <label>Maîtrise des outils pédagogiques</label>
+      <div class="check-row">
+        <label class="check-item"><input type="checkbox" name="outil_tbi"> Tableau numérique</label>
+        <label class="check-item"><input type="checkbox" name="outil_office"> Google Workspace / Microsoft Office</label>
+        <label class="check-item"><input type="checkbox" name="outil_elearning"> Plateformes d'e-learning</label>
+        <label class="check-item"><input type="checkbox" name="outil_autre"> Autre</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Langues parlées</label>
+      <div class="check-row">
+        <label class="check-item"><input type="checkbox" name="langue_fr"> Français</label>
+        <label class="check-item"><input type="checkbox" name="langue_en"> Anglais</label>
+        <label class="check-item"><input type="checkbox" name="langue_es"> Espagnol</label>
+        <label class="check-item"><input type="checkbox" name="langue_autre"> Autre</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Niveau des langues supplémentaires <span class="opt">(si "Autre" coché)</span></label>
+      <input type="text" name="niveau_langue_autre">
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">5</span><h2>Motivation et disponibilité</h2></div>
+    <div class="field">
+      <label>Pourquoi souhaitez-vous rejoindre notre établissement ? <span class="req">*</span></label>
+      <textarea name="motivation" required></textarea>
+    </div>
+    <div class="field">
+      <label>Disponibilité <span class="req">*</span></label>
+      <div class="check-row">
+        <label class="check-item"><input type="radio" name="disponibilite" value="Temps plein" required> Temps plein</label>
+        <label class="check-item"><input type="radio" name="disponibilite" value="Temps partiel"> Temps partiel</label>
+        <label class="check-item"><input type="radio" name="disponibilite" value="Remplacement"> Remplacement</label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Disponible à partir du <span class="req">*</span></label>
+        <input type="date" name="date_disponibilite" required>
+      </div>
+      <div class="field">
+        <label>Jours disponibles</label>
+        <input type="text" name="jours_disponibles" placeholder="ex : Lundi au vendredi">
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6 : certification -->
+  <div class="section">
+    <div class="section-head"><span class="section-num">6</span><h2>Certification</h2></div>
+    <label class="certify">
+      <input type="checkbox" required>
+      <span>Je certifie que les informations fournies dans cette fiche sont exactes et sincères.</span>
+    </label>
+    <div class="row" style="margin-top:20px;">
+      <div class="field">
+        <label>Fait à <span class="req">*</span></label>
+        <input type="text" name="fait_a" required>
+      </div>
+      <div class="field">
+        <label>Date <span class="req">*</span></label>
+        <input type="date" name="date_signature" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button type="submit">Envoyer ma candidature</button>
+    <p class="footer-note">Vos données sont utilisées uniquement dans le cadre du recrutement Mieux Apprendre.</p>
+  </div>
+</form>
+
+<div id="confirmScreen">
+  <div class="icon">✓</div>
+  <h2>Fiche envoyée avec succès</h2>
+  <p>Merci ! Votre candidature a bien été enregistrée.<br>L'équipe Mieux Apprendre reviendra vers vous prochainement.</p>
+</div>
+
+<div class="contactbar">
+  0714671623 / 0716782355 &nbsp;·&nbsp; mieuxapprendre2023@gmail.com &nbsp;·&nbsp; Facebook : Mieux Apprendre
+</div>
+
+<script>
+  // Ajout dynamique de blocs d'expérience professionnelle
+  let expCount = 1;
+  document.getElementById('addExpBtn').addEventListener('click', function(){
+    expCount++;
+    const container = document.getElementById('expContainer');
+    const block = document.createElement('div');
+    block.className = 'exp-block';
+    block.innerHTML = `
+      <div class="row">
+        <div class="field">
+          <label>Période (de – à)</label>
+          <input type="text" name="exp${expCount}_periode" placeholder="ex : 2022 - 2024">
+        </div>
+        <div class="field">
+          <label>Établissement</label>
+          <input type="text" name="exp${expCount}_etablissement">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Poste occupé</label>
+          <input type="text" name="exp${expCount}_poste">
+        </div>
+        <div class="field">
+          <label>Niveau enseigné</label>
+          <input type="text" name="exp${expCount}_niveau">
+        </div>
+      </div>
+      <div class="field">
+        <label>Principales missions</label>
+        <textarea name="exp${expCount}_missions"></textarea>
+      </div>`;
+    container.appendChild(block);
+  });
+
+  // ⚠️ ÉTAPE OBLIGATOIRE : colle ici l'URL de ton Google Apps Script déployé
+  // (voir le fichier google_apps_script.gs fourni + les instructions de déploiement)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIT12o__h4wUS-g2-I2nMUeZTU6bxcoKCjsGUaOXLLTMEIYKR93FuDpaTv0nNMUdG2WQ/exec";
+
+  document.getElementById('teacherForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = this;
+    const submitBtn = form.querySelector('button[type=submit]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Envoi en cours...";
+
+    // Les champs fichiers (photo, pièces jointes) ne sont pas envoyés à Google Sheets
+    // (Apps Script via ce mode ne gère pas l'upload binaire simplement) — seules
+    // les données texte sont transmises. Voir la note dans google_apps_script.gs
+    // si tu veux aussi stocker les fichiers dans Google Drive.
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+    for (const [key, value] of formData.entries()) {
+      if (value instanceof File) continue;
+      params.append(key, value);
+    }
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: params
+    })
+    .then(() => showConfirmation())
+    .catch(() => {
+      alert("Une erreur est survenue lors de l'envoi. Vérifie ta connexion et réessaie.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Envoyer ma candidature";
+    });
+  });
+
+  function showConfirmation(){
+    document.getElementById('teacherForm').style.display = 'none';
+    document.getElementById('confirmScreen').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>
